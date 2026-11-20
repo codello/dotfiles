@@ -9,3 +9,27 @@ pull  = { args = ["--quiet"] } # suppress git's "Already up to date." output
 type  = "file"
 url   = "https://gist.github.com/blueyed/54a257c411310a28805a/raw/_pip.zsh"
 refreshPeriod = "168h" # once a week
+
+[".agents/skills/rpi-research"]
+type            = "archive"
+url             = "https://github.com/MaibornWolff/acf-research-plan-implement-skills/archive/refs/heads/main.tar.gz"
+exact           = true
+stripComponents = 3
+include         = ["*/skills/rpi-research/**"]
+refreshPeriod   = "168h" # once a week
+
+[".agents/skills/rpi-plan"]
+type            = "archive"
+url             = "https://github.com/MaibornWolff/acf-research-plan-implement-skills/archive/refs/heads/main.tar.gz"
+exact           = true
+stripComponents = 3
+include         = ["*/skills/rpi-plan/**"]
+refreshPeriod   = "168h" # once a week
+
+[".agents/skills/rpi-implement"]
+type            = "archive"
+url             = "https://github.com/MaibornWolff/acf-research-plan-implement-skills/archive/refs/heads/main.tar.gz"
+exact           = true
+stripComponents = 3
+include         = ["*/skills/rpi-implement/**"]
+refreshPeriod   = "168h" # once a week

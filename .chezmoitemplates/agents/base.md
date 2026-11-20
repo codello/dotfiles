@@ -4,7 +4,16 @@ If you are not sure what the user means or how the user's instruction relate to 
 Do not blindly guess.
 Do not immediately scan upstream code if the user may be able to provide clarification with a simple question.
 
-The user's GitHub name is {{ .github }}.
+The user's GitHub name is {{ .github }}. This is a personal account. It does not own the work repositories. Get the repository owner from `git remote -v`. Read files of the open workspace locally, not from GitHub.
+
+## Scope of Actions
+
+When the user asks a question or states a doubt, answer it. Do not edit files until the user agrees to a change.
+Do not do actions on GitHub that other people can see (comment, review, approve, request reviewers, edit PR or issue text, push, merge) unless the user asks for that specific action. "Start a review" means a pending review.
+
+## Simplicity
+
+Use the simplest solution that satisfies the request. Before you write a helper, wrapper, or registry, check if the standard library or an existing dependency does it. Do not hard-code special cases in shared code.
 
 ## Comments
 

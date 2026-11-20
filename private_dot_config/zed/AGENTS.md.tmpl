@@ -5,17 +5,31 @@
 You have access to a directory for temporary files at `$TMPDIR`.
 The directory is dedicated to this conversation.
 Do not use `/tmp`.
-{{- if not .work }}
-However, you cannot use the `$TMPDIR` variable directly for shell substitutions.
-Instead run `printenv TMPDIR` to get the path use the path directly in your commands.
-{{- end }}
 {{- end }}
 
-Never pipe terminal output through `head`, `tail`, `sed -n`, or similar.
-Always use the `head_lines` / `tail_lines` parameters of the `terminal` tool instead.
-Piping hides valuable output from the user and significantly impacts user experience.
+The terminal tool rejects `$VAR`, `${VAR}`, `$?`, `$(...)`, backticks, and loop variables in commands that need approval.
+- Do not add `echo $?`.
+  The tool reports the exit code.
+- Write one command for each value.
+  Do not use shell loops.
+- Do not use `sh -c`, `bash -c`, or script files just to bypass this check.
+
 `head_lines` and `tail_lines` are **not** shell commands.
 They have to be supplied as parameter to the tool call.
+- WRONG: `{"command": "cargo test 2>&1 | tail -20"}`
+- WRONG: `{"command": "git status | head_lines 20"}`
+- RIGHT: `{"command": "cargo test", "tail_lines": 20}`
+
+If a command gives no output, first make sure that the command does not contain `head_lines` or `tail_lines`.
+Only then conclude that there are no results.
+
+## File Changes
+
+Change files only with the edit tools.
+Do not use python, perl, `sed -i`, or shell redirects to change files.
+To read part of a file, use `read_file` with `start_line` / `end_line`.
+Do not use `sed -n`.
+After an edit fails, read the file again before the next edit.
 
 ## GitHub MCP
 
