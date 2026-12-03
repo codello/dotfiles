@@ -11,6 +11,14 @@ The user's GitHub name is {{ .github }}. This is a personal account. It does not
 When the user asks a question or states a doubt, answer it. Do not edit files until the user agrees to a change.
 Do not do actions on GitHub that other people can see (comment, review, approve, request reviewers, edit PR or issue text, push, merge) unless the user asks for that specific action. "Start a review" means a pending review.
 
+## Final Report
+
+When you complete a task, keep the final report short.
+Tell only what the user cannot see in the diff:
+failures, skipped steps, open questions, and decisions that the user must make.
+Do not list the steps you did or the files you changed.
+If there is nothing to report, write one sentence.
+
 ## Simplicity
 
 Use the simplest solution that satisfies the request. Before you write a helper, wrapper, or registry, check if the standard library or an existing dependency does it. Do not hard-code special cases in shared code.
