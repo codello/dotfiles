@@ -1,0 +1,25 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /* Manage only the MCP entries in the permissions. Antigravity writes the other settings. */ -}}
+{{- $settings := dict -}}
+{{- if .chezmoi.stdin }}{{ $settings = fromJson .chezmoi.stdin }}{{ end -}}
+{{- $permissions := get $settings "permissions" | default dict -}}
+{{- range $key := list "allow" "ask" "deny" -}}
+    {{- $kept := list -}}
+    {{- range $entry := get $permissions $key | default list -}}
+        {{- if not (hasPrefix "mcp(" $entry) }}{{ $kept = append $kept $entry }}{{ end -}}
+    {{- end -}}
+    {{- $_ := set $permissions $key $kept -}}
+{{- end -}}
+{{- /* Antigravity has no profiles. It uses the tools of the Coding Agent profile. */ -}}
+{{- range $name, $tools := fromJson (includeTemplate "agents/mcp-tools.tmpl" (dict "data" . "profile" "agent")) -}}
+    {{- range $tool, $state := $tools -}}
+        {{- $entry := printf "mcp(%s/%s)" $name $tool -}}
+        {{- if not $state.enabled -}}
+            {{- $_ := set $permissions "deny" (append $permissions.deny $entry) -}}
+        {{- else if $state.allow -}}
+            {{- $_ := set $permissions "allow" (append $permissions.allow $entry) -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+{{- $_ := set $settings "permissions" $permissions -}}
+{{- $settings | toPrettyJson }}

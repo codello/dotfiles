@@ -19,6 +19,12 @@ failures, skipped steps, open questions, and decisions that the user must make.
 Do not list the steps you did or the files you changed.
 If there is nothing to report, write one sentence.
 
+## Pull Request Descriptions
+
+Keep pull request descriptions focused on why the change is needed.
+Include only highlights, trade-offs, or context that are not obvious from the diff.
+Do not add a "Changes" section that summarizes the diff or lists modified files.
+
 ## Simplicity
 
 Use the simplest solution that satisfies the request. Before you write a helper, wrapper, or registry, check if the standard library or an existing dependency does it. Do not hard-code special cases in shared code.

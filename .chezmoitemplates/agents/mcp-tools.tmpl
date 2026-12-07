@@ -1,0 +1,20 @@
+{{- /* Resolve the MCP tool states for one profile.
+       Arguments: dict "data" <template data> "profile" <profile name>
+       Output: {"<server>": {"<tool>": {"enabled": bool, "allow": bool}}} as JSON. */ -}}
+{{- $profile := .profile -}}
+{{- $result := dict -}}
+{{- range $name, $mcp := fromJson (includeTemplate "agents/mcp.tmpl" .data) -}}
+    {{- if hasKey $mcp "tools" -}}
+        {{- $overrides := get $mcp.tools $profile | default dict -}}
+        {{- $tools := dict -}}
+        {{- range $tool, $value := $mcp.tools -}}
+            {{- if not (kindIs "map" $value) -}}
+                {{- $enabled := not (has (toString $value) (list "false" "allow-when-enabled")) -}}
+                {{- if hasKey $overrides $tool }}{{ $enabled = index $overrides $tool | not | not }}{{ end -}}
+                {{- $_ := set $tools $tool (dict "enabled" $enabled "allow" (kindIs "string" $value)) -}}
+            {{- end -}}
+        {{- end -}}
+        {{- $_ := set $result $name $tools -}}
+    {{- end -}}
+{{- end -}}
+{{- $result | toJson -}}

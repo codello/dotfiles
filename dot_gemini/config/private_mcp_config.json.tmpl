@@ -1,0 +1,21 @@
+{{- /* Antigravity has no profiles. It uses the tools of the Coding Agent profile. */ -}}
+{{- $tools := fromJson (includeTemplate "agents/mcp-tools.tmpl" (dict "data" . "profile" "agent")) -}}
+{{- $servers := dict -}}
+{{- range $name, $mcp := fromJson (includeTemplate "agents/mcp.tmpl" .) -}}
+    {{- if hasKey $mcp "config" -}}
+        {{- $server := omit $mcp.config "enabled" "oauth" -}}
+        {{- if eq (toString (get $mcp.config "enabled")) "false" }}{{ $_ := set $server "disabled" true }}{{ end -}}
+        {{- with get $mcp.config "oauth" -}}
+            {{- $oauth := dict "clientId" .client_id -}}
+            {{- if .client_secret }}{{ $_ := set $oauth "clientSecret" .client_secret }}{{ end -}}
+            {{- $_ := set $server "oauth" $oauth -}}
+        {{- end -}}
+        {{- $disabled := list -}}
+        {{- range $tool, $state := get $tools $name | default dict -}}
+            {{- if not $state.enabled }}{{ $disabled = append $disabled $tool }}{{ end -}}
+        {{- end -}}
+        {{- if $disabled }}{{ $_ := set $server "disabledTools" $disabled }}{{ end -}}
+        {{- $_ := set $servers $name $server -}}
+    {{- end -}}
+{{- end -}}
+{{- dict "mcpServers" $servers | toPrettyJson }}

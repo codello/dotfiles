@@ -1,0 +1,6 @@
+{{- /* Merge the MCP server definitions in agents/mcp/*.toml into one JSON object. */ -}}
+{{- $servers := dict -}}
+{{- range $file := printf "%s/.chezmoitemplates/agents/mcp/*.toml" .chezmoi.sourceDir | glob -}}
+    {{- $servers = mergeOverwrite $servers (fromToml (includeTemplate $file $)) -}}
+{{- end -}}
+{{- $servers | toJson -}}

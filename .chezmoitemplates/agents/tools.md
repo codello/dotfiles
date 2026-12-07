@@ -1,7 +1,8 @@
 ## Web Research
 
 - Use the GitHub MCP for searches about GitHub repositories, issues, pull requests, workflows, and code.
-- Use Tavily for general web search.
+- For general web search, use the built-in web search tool, if one is available.
+  If not, use Tavily.
   Typical queries: error messages, known bugs, release notes, best practices, and community discussions.
 - Use Exa when you do not know the exact search terms.
   Typical queries: libraries, alternatives, and concepts.
