@@ -401,6 +401,14 @@
     {{- includeTemplate "private_dot_config/zed/.mcp/context-servers.tmpl" . }}
   },
   "agent_servers": {
+    "Antigravity CLI": {
+      "type": "custom",
+      "command": "/opt/homebrew/bin/agy",
+      "args": ["acp", "--process-per-session"],
+      "default_config_options": {
+        "mode": "auto",
+      },
+    },
     "claude-acp": {
       "type": "registry",
       "env": {
