@@ -1,8 +1,9 @@
 {{- /* chezmoi:modify-template */ -}}
-{{- /* Manage only the MCP entries in the permissions. Antigravity writes the other settings. */ -}}
-{{- $settings := dict -}}
-{{- if .chezmoi.stdin }}{{ $settings = fromJson .chezmoi.stdin }}{{ end -}}
-{{- $permissions := get $settings "permissions" | default dict -}}
+{{- /* Manage only the MCP entries in the shared permissions. Antigravity writes the other settings. */ -}}
+{{- $config := dict -}}
+{{- if .chezmoi.stdin }}{{ $config = fromJson .chezmoi.stdin }}{{ end -}}
+{{- $userSettings := get $config "userSettings" | default dict -}}
+{{- $permissions := get $userSettings "globalPermissionGrants" | default dict -}}
 {{- range $key := list "allow" "ask" "deny" -}}
     {{- $kept := list -}}
     {{- range $entry := get $permissions $key | default list -}}
@@ -21,5 +22,6 @@
         {{- end -}}
     {{- end -}}
 {{- end -}}
-{{- $_ := set $settings "permissions" $permissions -}}
-{{- $settings | toPrettyJson }}
+{{- $_ := set $userSettings "globalPermissionGrants" $permissions -}}
+{{- $_ := set $config "userSettings" $userSettings -}}
+{{- $config | toPrettyJson }}
