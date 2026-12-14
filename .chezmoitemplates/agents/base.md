@@ -65,6 +65,19 @@ A behavior-preserving change (bug fix, refactor) must not alter documentation.
 Documentation changes require a contract change."
 Do not duplicate documentation in multiple places.
 
+Document only the contract of the symbol itself.
+A function's documentation may state requirements that the caller must satisfy
+and guarantees about its return values or side effects.
+It must not include facts about callers,
+such as who calls the function or how callers use it.
+Apply the same rule to other kinds of symbols,
+including declarative files such as YAML manifests:
+state what the symbol requires and guarantees,
+not facts about its consumers or where it is used.
+External constraints that explain why a non-obvious value is set,
+such as in configuration or YAML manifests,
+are still appropriate as comments.
+
 When a refactor makes documentation partially stale — for example a reference to code that was removed or renamed —
 make the minimal edit that removes the stale reference.
 Do not merge, expand, or relocate the documentation of removed code into surviving documentation,

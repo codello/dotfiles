@@ -1,7 +1,7 @@
 # See https://github.com/hashicorp/terraform-mcp-server
 [Terraform.config]
 enabled = true
-command = "docker"
+command = "/opt/homebrew/bin/docker"
 args = ["run", "-i", "--rm", "hashicorp/terraform-mcp-server", "--toolsets=registry"]
 
 [Terraform.tools]

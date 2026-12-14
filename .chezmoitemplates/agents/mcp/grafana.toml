@@ -7,7 +7,7 @@ client_id = "grafana-mcp"
 client_secret = ""
 
 {{- else }}
-command = "uvx"
+command = "/opt/homebrew/bin/uvx"
 args = ["mcp-grafana"]
 
 [Grafana.config.env]

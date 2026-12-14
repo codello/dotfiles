@@ -1,6 +1,6 @@
 [Everything.config]
 enabled = false
-command = "npx"
+command = "/opt/homebrew/bin/npx"
 args = ["-y", "@modelcontextprotocol/server-everything"]
 
 [Everything.tools]
