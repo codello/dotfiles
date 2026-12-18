@@ -146,6 +146,7 @@ web_search = false
 [GitHub.tools.agent]
 actions_run_trigger = true
 add_comment_to_pending_review = true
+add_reply_to_pull_request_comment = true
 issue_write = true
 sub_issue_write = true
 projects_write = true
